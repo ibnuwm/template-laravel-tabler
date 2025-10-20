@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Middleware\Authenticated;
 use Illuminate\Foundation\Application;
+use App\Http\Middleware\IsAuthenticated;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 
@@ -11,7 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'authenticated' => Authenticated::class,
+            'is.authenticated' => IsAuthenticated::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

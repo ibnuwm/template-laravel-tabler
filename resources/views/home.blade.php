@@ -11,7 +11,7 @@
             <div class="card-body">
                 <div class="row gy-3">
                 <div class="col-12 col-sm d-flex flex-column">
-                    <h3 class="h2">Welcome back, Paweł</h3>
+                    <h3 class="h2">Welcome back, {{ Auth::user()->username }}</h3>
                     <p class="text-muted">You have 5 new messages and 2 new notifications.</p>
                     <div class="row g-5 mt-auto">
                     <div class="col-auto">
